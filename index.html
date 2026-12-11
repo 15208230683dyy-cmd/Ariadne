@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XuXuan 序选 · 全新购物App三大模式体验设计 | DU YINGYAO 杜莹垚</title>
+  <style>
+    :root {
+      --focus-primary: #00898B;
+      --focus-light: #E6F5F5;
+      --regular-primary: #FF5500;
+      --regular-light: #FFF0E8;
+      --senior-primary: #F59E0B;
+      --senior-light: #FEF3C7;
+      --text-main: #1E1E24;
+      --text-sub: #64748B;
+      --bg-page: #F4F5F7;
+      --card-bg: #FFFFFF;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* 顶部作品集信息栏 */
+    header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 32px 24px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .hero-title h1 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-title p {
+      font-size: 18px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .designer-info {
+      text-align: right;
+    }
+
+    .designer-info .name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .designer-info .tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .action-links {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-page);
+    }
+
+    /* 主体内容区 */
+    main {
+      padding: 40px 24px 80px;
+    }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    /* 交互式原型体验区 */
+    .interactive-workspace {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 36px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .interactive-workspace {
+        grid-template-columns: 1fr;
+      }
+      .designer-info {
+        text-align: left;
+      }
+    }
+
+    /* 手机外框 */
+    .phone-frame {
+      width: 340px;
+      height: 700px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 42px;
+      border: 10px solid #1E1E24;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dynamic-island {
+      width: 84px;
+      height: 22px;
+      background: #1E1E24;
+      border-radius: 20px;
+    }
+
+    .app-header {
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .mode-badge {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .app-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px;
+      background: #F8FAFC;
+    }
+
+    .search-box {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 8px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .sub-note {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .app-tabbar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      padding: 10px 0 14px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .app-tabbar .active {
+      font-weight: 700;
+    }
+
+    /* 模式切换控制台 */
+    .mode-switcher-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mode-tab {
+      padding: 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .mode-tab h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .mode-tab p {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .mode-tab.active-focus {
+      border-color: var(--focus-primary);
+      background: var(--focus-light);
+    }
+
+    .mode-tab.active-regular {
+      border-color: var(--regular-primary);
+      background: var(--regular-light);
+    }
+
+    .mode-tab.active-senior {
+      border-color: var(--senior-primary);
+      background: var(--senior-light);
+    }
+
+    .feature-detail-box {
+      background: #F8FAFC;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      background: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    /* 设计系统规范网格 */
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .ds-card {
+      background: #FFFFFF;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .swatch {
+      flex: 1;
+      height: 54px;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 8px;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* 作品集海报预览区 */
+    .poster-wrapper {
+      background: #FFFFFF;
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .poster-wrapper img {
+      max-width: 100%;
+      width: 760px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-sub);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="meta-bar">
+        <span>MOBILE UI/UX · INTERACTION DESIGN</span>
+        <span>INHA UNIVERSITY · 2026 DESIGN PORTFOLIO</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-title">
+          <h1>XuXuan 序选</h1>
+          <p>全新购物 App · 三大模式体验设计（UX Research &amp; Redesign Case Study）</p>
+        </div>
+        <div class="designer-info">
+          <div class="name">DESIGNER: DU YINGYAO 杜莹垚</div>
+          <div class="tag">3 Modes · 36 Screens · Mobile Design</div>
+        </div>
+      </div>
+      <div class="action-links">
+        <a class="btn btn-primary" href="https://www.figma.com/design/2zbki6AiPbDt7lBPwfpUoy/app%E4%BF%AE%E6%94%B9UI%E8%AE%BE%E8%AE%A1--%EB%B3%B5%EC%82%AC-?node-id=0-1&p=f&t=ZaasLwvK570HQQOt-0" target="_blank" rel="noopener">
+          打开 Figma 设计源文件 ↗
+        </a>
+        <a class="btn btn-outline" href="#interactive-demo">在线切换三大模式体验</a>
+        <a class="btn btn-outline" href="#poster-section">查看 A3 作品集海报</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 交互原型体验区 -->
+    <section id="interactive-demo">
+      <div class="section-title">
+        01 / 三大核心模式交互体验 <span>点击右侧模式卡片实时切换手机界面</span>
+      </div>
+      <div class="interactive-workspace">
+        <!-- 手机模拟器 -->
+        <div class="phone-frame" id="phoneFrame">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <span>5G 100%</span>
+          </div>
+          <div class="app-header" id="appHeader" style="background: #E6F5F5;">
+            <span class="mode-badge" id="modeBadge" style="background: #00898B; color: #fff;">专注模式 · 前两页零广告</span>
+            <span style="font-size: 12px; font-weight: 600;">切换 ›</span>
+          </div>
+          <div class="app-body" id="appBody">
+            <!-- 动态内容由 JS 渲染 -->
+          </div>
+          <div class="app-tabbar" id="appTabbar">
+            <div class="active" style="color: #00898B;">首页</div>
+            <div>发现</div>
+            <div>消息</div>
+            <div>购物车</div>
+            <div>我的</div>
+          </div>
+        </div>
+
+        <!-- 右侧说明与切换 -->
+        <div>
+          <div class="mode-switcher-cards">
+            <button class="mode-tab active-focus" id="btn-focus" onclick="switchMode('focus')">
+              <h3>专注模式</h3>
+              <p>Focus Teal · 纯粹高效</p>
+            </button>
+            <button class="mode-tab" id="btn-regular" onclick="switchMode('regular')">
+              <h3>普通模式</h3>
+              <p>Regular Coral · 智能透明</p>
+            </button>
+            <button class="mode-tab" id="btn-senior" onclick="switchMode('senior')">
+              <h3>长辈简洁版</h3>
+              <p>Senior Amber · 适老直达</p>
+            </button>
+          </div>
+
+          <div class="feature-detail-box" id="featureDetail">
+            <!-- 动态核心卖点由 JS 渲染 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 设计系统规范 -->
+    <section>
+      <div class="section-title">
+        02 / DESIGN SYSTEM · 品牌视觉与色彩系统 <span>三模式语义化色板定义</span>
+      </div>
+      <div class="ds-grid">
+        <div class="ds-card">
+          <strong>专注蓝/青 · Focus Teal</strong>
+          <p class="sub-note">传递冷静、理性、无干扰的纯净购物心智</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#00898B;">#00898B</div>
+            <div class="swatch" style="background:#00B4D8;">#00B4D8</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <strong>普通红/橙 · Regular Coral</strong>
+          <p class="sub-note">保留消费活力，同时以结构化信息消除套路</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#FF5500;">#FF5500</div>
+            <div class="swatch" style="background:#FF7A00;">#FF7A00</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <strong>长辈暖金 · Senior Amber</strong>
+          <p class="sub-note">高对比度、大字号、温暖亲和的适老化指引</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#FF9500;">#FF9500</div>
+            <div class="swatch" style="background:#FFB703;">#FFB703</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <strong>中性基底 · Neutral Base</strong>
+          <p class="sub-note">高可读性深炭黑文字与柔和浅灰画布背景</p>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#1E1E24;">#1E1E24</div>
+            <div class="swatch" style="background:#F4F5F7; color:#1E1E24; border:1px solid #E2E8F0;">#F4F5F7</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 海报展示 -->
+    <section id="poster-section">
+      <div class="section-title">
+        03 / A3 PORTFOLIO POSTER · 作品集展板预览 <span>将生成的海报保存为同目录 poster.png 即可显示</span>
+      </div>
+      <div class="poster-wrapper">
+        <img src="./poster.png" alt="XuXuan 序选三大模式体验设计 A3 作品集海报" onerror="this.style.display='none'; document.getElementById('posterTip').style.display='block';" />
+        <p id="posterTip" style="display:none; color: var(--text-sub); padding: 40px 0;">
+          提示：请将最终生成的海报图片重命名为 <strong>poster.png</strong> 并放在 <code>E:\仁荷大学研究生\app修改UI设计 (복사)\</code> 文件夹中，刷新页面即可在此完整显示。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    XuXuan 序选 · 购物 App 三大模式体验设计 | Designed by DU YINGYAO 杜莹垚 · 2026
+  </footer>
+
+  <script>
+    const modeData = {
+      focus: {
+        headerBg: '#E6F5F5',
+        badgeBg: '#00898B',
+        badgeText: '专注模式 · 前两页零广告',
+        accent: '#00898B',
+        title: '专注模式（Focus Mode）— 纯粹有序 · 理性购物',
+        desc: '隐藏首页直播、活动横幅与信息流广告，直接搜索目标商品，自动核算真实到手价。',
+        points: [
+          '<strong>前两页零广告</strong>：搜索结果优先展示品牌官方旗舰店自然结果，屏蔽竞价广告与悬浮弹窗。',
+          '<strong>真实到手价 & 跨 App 比价</strong>：自动抵扣通用券与直降，展示 90 天历史价格走势与京东/拼多多实时对比。',
+          '<strong>反水军真实评价</strong>：加权真实买家实拍，绝不折叠 3 星以下中差评（已过滤 128 条疑似刷单好评）。',
+          '<strong>菜鸟一键上门退换</strong>：快递员揽收扫码即触发极速退款，无需等待商家收货。'
+        ],
+        screenHtml: `
+          <div class="search-box"><span>🔍 全光谱护眼台灯 学习桌面款</span><span style="color:#00898B;font-weight:700;">搜索</span></div>
+          <div class="product-card">
+            <span class="tag-pill" style="background:#E6F5F5;color:#00898B;">官方直营 · 90天最低</span>
+            <div class="product-title">全光谱护眼台灯 国标双优级桌面款</div>
+            <div class="sub-note">已自动抵扣优惠 ¥30 · 真实买家加权评分 4.6</div>
+            <div class="price-row">
+              <span class="price" style="color:#00898B;">¥269 <small style="font-size:11px;font-weight:500;">真实到手价</small></span>
+              <span class="sub-note">比京东低 ¥7</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <span class="tag-pill" style="background:#E6F5F5;color:#00898B;">支持极速退款 · 次日达</span>
+            <div class="product-title">氨基酸温和控油洗发水 500ml</div>
+            <div class="sub-note">已过滤 128 条模板好评 · 42 条中差评完整保留</div>
+            <div class="price-row">
+              <span class="price" style="color:#00898B;">¥68 <small style="font-size:11px;font-weight:500;">无需凑单</small></span>
+              <span class="sub-note">菜鸟免费上门取件</span>
+            </div>
+          </div>
+        `
+      },
+      regular: {
+        headerBg: '#FFF0E8',
+        badgeBg: '#FF5500',
+        badgeText: '普通模式 · 智能透明优惠',
+        accent: '#FF5500',
+        title: '普通模式（Regular Mode）— 智能全面 · 透明可查',
+        desc: '保留丰富好物发现与百亿补贴，但彻底取消复杂凑单算术与冲动消费陷阱。',
+        points: [
+          '<strong>结算自动匹配最优优惠</strong>：无需手动领券与拉人助力，系统自动勾选全平台通用券与 88VIP 折扣。',
+          '<strong>15 分钟防冲动后悔保障</strong>：下单后 15 分钟内支持一键撤单，资金原路秒退。',
+          '<strong>一键跳出信息茧房</strong>：支持切换展示跨价位与新品，自定义首页 8 个高频快捷槽位。',
+          '<strong>88VIP 透明权益中心</strong>：本年度实省金额（¥1,486.50）与单品折后明细清晰可查。'
+        ],
+        screenHtml: `
+          <div class="search-box"><span>📷 拍立淘识图找原版 · 陶瓷咖啡杯</span><span style="color:#FF5500;font-weight:700;">搜索</span></div>
+          <div class="product-card" style="background:#FFF8F4;">
+            <span class="tag-pill" style="background:#FF5500;color:#fff;">百亿补贴 · 无需凑单直接减</span>
+            <div class="product-title">88VIP 透明权益中心 · 本年度已省 ¥1,486.50</div>
+            <div class="sub-note">全平台通用券已自动生效 · 15分钟内支持无理由撤单</div>
+          </div>
+          <div class="product-card">
+            <span class="tag-pill" style="background:#FFF0E8;color:#FF5500;">品牌官方原版 99%</span>
+            <div class="product-title">手工哑光陶瓷咖啡杯配原木垫</div>
+            <div class="sub-note">真实买家口碑 98% · 预计明日 18:00 前送货上门</div>
+            <div class="price-row">
+              <span class="price" style="color:#FF5500;">¥58 <small style="font-size:11px;font-weight:500;">88VIP 折后</small></span>
+              <span class="sub-note">支持一键价保</span>
+            </div>
+          </div>
+        `
+      },
+      senior: {
+        headerBg: '#FEF3C7',
+        badgeBg: '#D97706',
+        badgeText: '长辈简洁版 · 字大清晰省心',
+        accent: '#D97706',
+        title: '长辈简洁版（Senior Mode）— 语音直达 · 亲情守护',
+        desc: '专为长辈打造的超大字体、语音找货、子女代付及真人客服直连体验。',
+        points: [
+          '<strong>按住说话找商品 & 语音播报</strong>：无需打字，直接说出需求；支持语音朗读商品详情与真实买家评价。',
+          '<strong>真实一口价（不用算券）</strong>：已含全部优惠并自动锁定品牌官方正品，防止买到山寨货。',
+          '<strong>子女亲情代付 / 确认</strong>：支持一键发送给绑定子女（如女儿林小夏）帮忙看一眼或代付。',
+          '<strong>绝不转机器人 · 真人客服直通</strong>：遇到不会操作或需退换货，一键连线真人专员并享免费上门取退。'
+        ],
+        screenHtml: `
+          <div class="product-card" style="background:#FFFBEB;border-color:#F59E0B;text-align:center;">
+            <div style="font-size:16px;font-weight:800;color:#B45309;">🎙️ 按住说话找商品</div>
+            <div style="font-size:13px;color:#78350F;margin-top:4px;">“帮我找一瓶不刺激的草本洗发水，要送货上门的”</div>
+          </div>
+          <div class="product-card">
+            <span class="tag-pill" style="background:#FEF3C7;color:#B45309;">官方正品 · 菜鸟送货上门</span>
+            <div class="product-title" style="font-size:17px;">植萃舒缓草本洗发露 450ml</div>
+            <div style="font-size:13px;color:#475569;">🔊 语音读给我听 · 真实一口价（不用算券）</div>
+            <div class="price-row">
+              <span class="price" style="color:#D97706;font-size:24px;">¥54</span>
+              <span style="background:#D97706;color:#fff;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700;">发给子女代付</span>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function switchMode(mode) {
+      const data = modeData[mode];
+      document.getElementById('appHeader').style.background = data.headerBg;
+      const badge = document.getElementById('modeBadge');
+      badge.style.background = data.badgeBg;
+      badge.textContent = data.badgeText;
+      document.getElementById('appBody').innerHTML = data.screenHtml;
+      document.querySelector('#appTabbar .active').style.color = data.accent;
+
+      // 更新按钮激活态
+      document.getElementById('btn-focus').className = 'mode-tab' + (mode === 'focus' ? ' active-focus' : '');
+      document.getElementById('btn-regular').className = 'mode-tab' + (mode === 'regular' ? ' active-regular' : '');
+      document.getElementById('btn-senior').className = 'mode-tab' + (mode === 'senior' ? ' active-senior' : '');
+
+      // 更新右侧详情
+      document.getElementById('featureDetail').innerHTML = `
+        <h3 style="font-size:18px;margin-bottom:6px;color:${data.accent};">${data.title}</h3>
+        <p style="font-size:14px;color:#475569;">${data.desc}</p>
+        <ul class="feature-list">
+          ${data.points.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    // 默认初始化专注模式
+    switchMode('focus');
+  </script>
+</body>
+</html>
